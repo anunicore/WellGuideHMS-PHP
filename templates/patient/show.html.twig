@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+{% block title %}Patient Detail{% endblock %}
+{% block body %}
+<div class="card">
+  <h3>{{ patient.lastName }} {{ patient.firstName }}</h3>
+  <p>Age: {{ patient.age }}</p>
+  <p>Phone: {{ patient.phoneNumber }}</p>
+  <p>Address: {{ patient.address }}</p>
+  <p>Email: {{ patient.email }}</p>
+  <a class="btn" href="{{ path('patient_list') }}">Back</a>
+</div>
+{% endblock %}

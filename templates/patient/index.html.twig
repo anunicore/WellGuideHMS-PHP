@@ -1,0 +1,26 @@
+{% extends 'base.html.twig' %}
+{% block title %}Patients{% endblock %}
+{% block body %}
+<div class="card topbar">
+  <h3>Patient List</h3>
+  <a class="btn" href="{{ path('patient_new') }}">+ Add patient</a>
+</div>
+<div class="card">
+  <table class="table">
+    <thead><tr><th>ID</th><th>Name</th><th>Age</th><th>Phone</th><th>Actions</th></tr></thead>
+    <tbody>
+    {% for p in patients %}
+      <tr>
+        <td>{{ p.id }}</td>
+        <td>{{ p.lastName }} {{ p.firstName }}</td>
+        <td>{{ p.age }}</td>
+        <td>{{ p.phoneNumber }}</td>
+        <td><a class="btn secondary" href="{{ path('patient_show', {'id': p.id}) }}">View</a> <a class="btn" href="{{ path('patient_edit', {'id': p.id}) }}">Edit</a></td>
+      </tr>
+    {% else %}
+      <tr><td colspan="5">No patients found.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

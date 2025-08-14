@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+{% block title %}Dashboard{% endblock %}
+{% block body %}
+<div class="card topbar">
+  <div>
+    <h3>Welcome, {{ app.user.username ?? 'Admin' }}</h3>
+    <div style="font-size:13px;color:#7a8a99">System overview</div>
+  </div>
+  <div>
+    <div style="font-size:13px;color:#7a8a99">Today: <strong>{{ "now"|date('d M Y') }}</strong></div>
+    <a class="btn" href="{{ path('doctor_new') }}">Add doctor</a>
+  </div>
+</div>
+<div class="card">
+  <h3 style="margin:0 0 12px 0">Recent Appointments</h3>
+  <table class="table">
+    <thead><tr><th>Time</th><th>Patient</th><th>Doctor</th><th>Department</th><th>Status</th></tr></thead>
+    <tbody>
+    {% for a in recent_appointments %}
+      <tr><td>{{ a.time }}</td><td>{{ a.patientName }}</td><td>{{ a.doctorName }}</td><td>{{ a.department }}</td><td>{{ a.status }}</td></tr>
+    {% else %}
+      <tr><td colspan="5">No recent appointments.</td></tr>
+    {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

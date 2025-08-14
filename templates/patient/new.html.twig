@@ -1,0 +1,18 @@
+{% extends 'base.html.twig' %}
+{% block title %}Add / Edit Patient{% endblock %}
+{% block body %}
+<div class="card">
+  <h3>{{ patient is defined ? 'Edit Patient' : 'Add Patient' }}</h3>
+  <form method="post" action="{{ patient is defined ? path('patient_update', {'id': patient.id}) : path('patient_create') }}">
+    <div class="form-grid">
+      <div><label>Last name</label><input name="lastName" value="{{ patient.lastName|default('') }}"></div>
+      <div><label>First name</label><input name="firstName" value="{{ patient.firstName|default('') }}"></div>
+      <div><label>Age</label><input type="number" name="age" value="{{ patient.age|default('') }}"></div>
+      <div><label>Phone</label><input name="phoneNumber" value="{{ patient.phoneNumber|default('') }}"></div>
+      <div style="grid-column:1/3"><label>Address</label><input name="address" value="{{ patient.address|default('') }}"></div>
+      <div><label>Email</label><input type="email" name="email" value="{{ patient.email|default('') }}"></div>
+    </div>
+    <div style="margin-top:12px"><button class="btn">Save</button> <a class="btn secondary" href="{{ path('patient_list') }}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

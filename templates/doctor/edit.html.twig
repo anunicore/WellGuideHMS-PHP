@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+{% block title %}Edit Doctor{% endblock %}
+{% block body %}
+<div class="card">
+  <h3>Edit Doctor</h3>
+  <form method="post" action="{{ path('doctor_update', {'id': doctor.id}) }}">
+    <div class="form-grid">
+      <div><label>Username</label><input name="username" value="{{ doctor.username }}" required></div>
+      <div><label>Specialization</label><input name="specialization" value="{{ doctor.specialization }}"></div>
+      <div><label>Last name</label><input name="lastName" value="{{ doctor.lastName }}"></div>
+      <div><label>First name</label><input name="firstName" value="{{ doctor.firstName }}"></div>
+      <div><label>Email</label><input type="email" name="email" value="{{ doctor.email }}"></div>
+      <div><label>Phone</label><input name="phoneNumber" value="{{ doctor.phoneNumber }}"></div>
+      <div style="grid-column:1/3"><label>Address</label><input name="address" value="{{ doctor.address }}"></div>
+    </div>
+    <div style="margin-top:12px"><button class="btn">Update</button> <a class="btn secondary" href="{{ path('doctor_list') }}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

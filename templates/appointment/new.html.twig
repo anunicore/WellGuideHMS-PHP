@@ -1,0 +1,40 @@
+{% extends 'base.html.twig' %}
+{% block title %}New Appointment{% endblock %}
+{% block body %}
+<div class="card">
+  <h3>New Appointment</h3>
+  <form method="post" action="{{ path('appointment_create') }}">
+    <div class="form-grid">
+      <div>
+        <label>Patient</label>
+        <select name="patient_id">
+          {% for p in patients %}
+            <option value="{{ p.id }}">{{ p.lastName }} {{ p.firstName }}</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div>
+        <label>Doctor</label>
+        <select name="doctor_id">
+          {% for d in doctors %}
+            <option value="{{ d.id }}">{{ d.lastName }} {{ d.firstName }} ({{ d.specialization }})</option>
+          {% endfor %}
+        </select>
+      </div>
+      <div style="grid-column:1/3">
+        <label>Scheduled at</label>
+        <input type="datetime-local" name="scheduledAt">
+      </div>
+      <div>
+        <label>Status</label>
+        <select name="status">
+          <option value="pending">pending</option>
+          <option value="confirmed">confirmed</option>
+          <option value="cancelled">cancelled</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:12px"><button class="btn">Save</button> <a class="btn secondary" href="{{ path('appointment_index') }}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}

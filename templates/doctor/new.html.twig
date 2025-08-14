@@ -1,0 +1,19 @@
+{% extends 'base.html.twig' %}
+{% block title %}Add Doctor{% endblock %}
+{% block body %}
+<div class="card">
+  <h3>Add Doctor</h3>
+  <form method="post" action="{{ path('doctor_create') }}">
+    <div class="form-grid">
+      <div><label>Username</label><input name="username" required></div>
+      <div><label>Specialization</label><input name="specialization"></div>
+      <div><label>Last name</label><input name="lastName"></div>
+      <div><label>First name</label><input name="firstName"></div>
+      <div><label>Email</label><input type="email" name="email"></div>
+      <div><label>Phone</label><input name="phoneNumber"></div>
+      <div style="grid-column:1/3"><label>Address</label><input name="address"></div>
+    </div>
+    <div style="margin-top:12px"><button class="btn">Save</button> <a class="btn secondary" href="{{ path('doctor_list') }}">Cancel</a></div>
+  </form>
+</div>
+{% endblock %}
